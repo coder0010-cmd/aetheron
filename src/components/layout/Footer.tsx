@@ -1,11 +1,22 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { AetheronMark } from './Navbar';
 import { DEPARTMENTS } from '../../data/departments';
 
+const CONNECTED_PLATFORMS = [
+  { label: 'ANTHROX Group', href: 'https://coder0010-cmd.github.io/anthrox/' },
+  { label: 'NEXORA Platform', href: 'https://coder0010-cmd.github.io/nexora/' },
+  { label: 'PROJECT AERION', href: 'https://coder0010-cmd.github.io/aerion/' },
+  { label: 'PROJECT QUANTUM', href: 'https://coder0010-cmd.github.io/quantum/' },
+  { label: 'PROJECT ALCHEMY', href: 'https://coder0010-cmd.github.io/alchemy/' },
+  { label: 'PROJECT COSMOS', href: 'https://coder0010-cmd.github.io/cosmos/' },
+  { label: 'Tokamak Reactor', href: 'https://coder0010-cmd.github.io/tokamak-fusion-reactor/' },
+  { label: 'Founder Portfolio', href: 'https://coder0010-cmd.github.io/abhishek-jha-portfolio/' },
+];
+
 export const Footer: React.FC = () => {
-  const { navigate } = useNavigation();
+  const { navigate, setAxiomOpen } = useNavigation();
 
   return (
     <footer className="bg-[#080B0C] border-t border-[#B8C2BF]/12 mt-24">
@@ -24,21 +35,40 @@ export const Footer: React.FC = () => {
               </span>
             </button>
             <p className="text-[13px] leading-relaxed text-[#87938E] max-w-sm">
-              Independent digital engineering institute created by{' '}
+              Engineering &amp; science institute under{' '}
+              <a
+                href="https://coder0010-cmd.github.io/anthrox/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#E8EEEC] hover:text-[#16C784] font-medium transition-colors"
+              >
+                ANTHROX
+              </a>
+              , built by{' '}
               <a
                 href="https://github.com/coder0010-cmd"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#E8EEEC] hover:text-[#16C784] font-medium transition-colors"
               >
-                Abhishek
+                Abhishek Jha
               </a>{' '}
-              — exploring propulsion, mechanics, electrical systems, robotics, civil
-              infrastructure, computing, and fundamental science.
+              — featuring a 3D Dark Matter Core, 6 departments, 10 cutaway projects, 10 live
+              physics simulations, and integrated AXIOM AI.
             </p>
-            <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#16C784]">
-              Precision · Intelligence · Engineering Excellence
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#16C784]">
+                Precision · Intelligence · Excellence
+              </p>
+              <button
+                type="button"
+                onClick={() => setAxiomOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[#16C784]/40 bg-[#16C784]/10 px-2.5 py-1 font-mono text-[10px] text-[#16C784] uppercase tracking-wider hover:bg-[#16C784] hover:text-[#080B0C] transition-colors"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>Ask AXIOM</span>
+              </button>
+            </div>
           </div>
 
           {/* Departments */}
@@ -61,7 +91,29 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Platform */}
+          {/* Connected Platforms */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8C2BF]">
+              Connected Labs &amp; Group
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+              {CONNECTED_PLATFORMS.map((p) => (
+                <li key={p.label}>
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[13px] text-[#87938E] hover:text-[#16C784] transition-colors inline-flex items-center gap-1"
+                  >
+                    <span>{p.label}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-60" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Institute & Integrity */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8C2BF]">
               Institute
@@ -71,9 +123,9 @@ export const Footer: React.FC = () => {
                 { label: 'Projects Showcase', path: '/projects' },
                 { label: 'Simulation Lab', path: '/simulations' },
                 { label: 'Science Archive', path: '/science' },
-                { label: 'Future Technology', path: '/technology' },
-                { label: 'R&D & Library', path: '/research' },
-                { label: 'Discover Timeline', path: '/discover' },
+                { label: 'Future Tech', path: '/technology' },
+                { label: 'R&D Library', path: '/research' },
+                { label: 'Discover', path: '/discover' },
               ].map((l) => (
                 <li key={l.path}>
                   <button
@@ -82,44 +134,29 @@ export const Footer: React.FC = () => {
                     className="text-[13px] text-[#87938E] hover:text-[#16C784] transition-colors inline-flex items-center gap-1"
                   >
                     <span>{l.label}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-60" />
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Accuracy notice */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8C2BF]">
-              Scientific Integrity
-            </h3>
-            <div className="p-4 bg-[#0D1211] border border-[#B8C2BF]/12 rounded-sm space-y-2">
-              <p className="text-[12px] leading-relaxed text-[#87938E]">
-                Interactive simulations execute real analytical or numerical physics models with
-                explicitly stated simplifications. Hardware specs represent typical class ranges
-                for education — not certified manufacturer CAD data.
-              </p>
-              <div className="font-mono text-[10px] text-[#42C9E8] uppercase tracking-wider">
-                SI Units · Verified Equations
-              </div>
+            <div className="pt-2 font-mono text-[10px] text-[#42C9E8] uppercase tracking-wider">
+              SI Units · Educational Models
             </div>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-[#B8C2BF]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-[#87938E]">
           <span>
-            © 2026 AETHERON · Created by{' '}
+            © 2026 AETHERON · Part of ANTHROX Group · Built by{' '}
             <a
               href="https://github.com/coder0010-cmd"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#16C784] hover:underline"
             >
-              Abhishek
+              Abhishek Jha
             </a>
           </span>
-          <span>Standalone Engineering Platform</span>
+          <span>AXIOM Integrated · Updated Dec 2026</span>
         </div>
       </div>
     </footer>
