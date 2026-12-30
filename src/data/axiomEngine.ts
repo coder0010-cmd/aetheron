@@ -210,12 +210,6 @@ function buildContextSummary(liveContext?: AxiomLiveContext): string {
           status: 'Offline / Phase 2 bridge pending',
         },
         {
-          id: 'SYNAPSE',
-          fullForm: 'On-Demand Mission Control & Operations Deck',
-          role: 'Unites ecosystem health monitoring, GitHub CI, 18-agent security board, and joint AXIOM ↔ ORION reasoning tasks.',
-          url: 'https://coder0010-cmd.github.io/synapse/',
-        },
-        {
           id: 'NEXORA',
           fullForm: 'NEXORA AI & Semiconductor Platform',
           role: 'Flagship hub with 3D Semiconductor Core, Silicon Universe, HELIX, AETHER-X, and AERION.',
@@ -265,7 +259,6 @@ function answerLocally(query: string, liveContext?: AxiomLiveContext): AxiomRepl
       mode: 'local-engine',
       model: 'AXIOM Core',
       actions: [
-        { label: 'Open SYNAPSE', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
         { label: 'Open NEXORA', externalUrl: 'https://coder0010-cmd.github.io/nexora/' },
       ],
     };

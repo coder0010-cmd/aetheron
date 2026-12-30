@@ -96,7 +96,7 @@ export const AxiomConsoleModal: React.FC = () => {
       actions: [
         { label: 'Explore 10 Projects', route: '/projects' },
         { label: 'Simulation Lab', route: '/simulations' },
-        { label: 'SYNAPSE Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
+        { label: 'Open NEXORA', externalUrl: 'https://coder0010-cmd.github.io/nexora/' },
       ],
     },
   ]);
