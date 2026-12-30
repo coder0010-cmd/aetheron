@@ -451,7 +451,7 @@ export const AxiomConsoleModal: React.FC = () => {
                   </div>
                   {[
                     { name: 'AXIOM', role: 'Engineering & UI Intelligence (Active here)', state: 'ONLINE', col: '#16C784' },
-                    { name: 'ORION', role: 'Security Commander · 18 Defensive Subagents', state: 'SYNAPSE', col: '#42C9E8' },
+                    { name: 'ORION', role: 'Security Commander · 18 Defensive Subagents', state: 'PRIVATE', col: '#42C9E8' },
                     { name: 'SCAR', role: 'Local Linux Laptop Autonomous Agent', state: 'PHASE 2', col: '#87938E' },
                   ].map((node) => (
                     <div

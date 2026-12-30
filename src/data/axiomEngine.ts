@@ -66,14 +66,6 @@ export const ECOSYSTEM_DIRECTORY: EcosystemProject[] = [
     repoUrl: 'https://github.com/coder0010-cmd/aerion',
   },
   {
-    name: 'synapse',
-    title: 'SYNAPSE Mission Control',
-    category: 'AI Orchestration',
-    description: 'On-demand operations deck uniting health monitoring, 18-agent security board, and joint AXIOM ↔ ORION tasks.',
-    liveUrl: 'https://coder0010-cmd.github.io/synapse/',
-    repoUrl: 'https://github.com/coder0010-cmd/synapse',
-  },
-  {
     name: 'silicon-universe',
     title: 'SILICON UNIVERSE',
     category: 'GPU Architecture',
@@ -441,7 +433,7 @@ function answerLocally(query: string, liveContext?: AxiomLiveContext): AxiomRepl
       model: 'AXIOM Core',
       actions: [
         { label: 'NEXORA Live', externalUrl: 'https://coder0010-cmd.github.io/nexora/' },
-        { label: 'SYNAPSE Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
+        { label: 'AERION Live', externalUrl: 'https://coder0010-cmd.github.io/aerion/' },
       ],
     };
   }
