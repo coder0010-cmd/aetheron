@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, ChevronRight, Crosshair, Grid, Play } from 'lucide-react';
+import { ArrowRight, Bot, ChevronRight, Crosshair, Grid, Play } from 'lucide-react';
 import { PROJECTS, getProjectBySlug } from '../../data/projects';
 import { DEPARTMENTS, getDepartmentById } from '../../data/departments';
 import type { DepartmentId, EngineeringProject, ProjectComponentItem } from '../../types/aetheron';
@@ -44,7 +44,7 @@ function computeInteractiveOutput(proj: EngineeringProject, val: number): string
 }
 
 export const ProjectsPage: React.FC = () => {
-  const { route, navigate } = useNavigation();
+  const { route, navigate, openAxiom } = useNavigation();
   const detailProject = route.param ? getProjectBySlug(route.param) : undefined;
   const [filterDept, setFilterDept] = useState<'all' | DepartmentId>('all');
 
@@ -105,14 +105,30 @@ export const ProjectsPage: React.FC = () => {
             </h1>
             <p className="text-[15px] text-[#87938E]">{detailProject.summary}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate(`/simulations/${detailProject.simulationId}`)}
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-[#16C784] hover:bg-[#19d68e] text-[#080B0C] font-semibold text-[13px] rounded-sm transition-colors"
-          >
-            <Play className="w-4 h-4 fill-current" />
-            <span>Open Related Simulation</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                openAxiom(
+                  selectedComp
+                    ? `Explain ${selectedComp.name} inside ${detailProject.title}`
+                    : `Explain ${detailProject.title}`
+                )
+              }
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#10251E] hover:bg-[#16C784] border border-[#16C784]/55 text-[#16C784] hover:text-[#080B0C] font-mono text-[12px] uppercase tracking-wider rounded-sm transition-colors"
+            >
+              <Bot className="w-4 h-4" />
+              <span>Ask AXIOM</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(`/simulations/${detailProject.simulationId}`)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#16C784] hover:bg-[#19d68e] text-[#080B0C] font-semibold text-[13px] rounded-sm transition-colors"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>Open Related Simulation</span>
+            </button>
+          </div>
         </div>
 
         {/* Hero Visual + Component Inspector */}

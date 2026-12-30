@@ -1,8 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 interface ParsedRoute {
-  base: string; // e.g. '/', '/projects', '/engineering', '/simulations'
-  param?: string; // e.g. 'high-bypass-turbofan', 'aerospace', 'orbital'
+  base: string;
+  param?: string;
   full: string;
 }
 
@@ -24,6 +24,12 @@ interface NavigationContextValue {
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
   toggleSearch: () => void;
+  axiomOpen: boolean;
+  setAxiomOpen: (open: boolean) => void;
+  toggleAxiom: () => void;
+  axiomInitialPrompt: string;
+  openAxiom: (initialPrompt?: string) => void;
+  clearAxiomPrompt: () => void;
 }
 
 const NavigationContext = createContext<NavigationContextValue | null>(null);
@@ -31,11 +37,11 @@ const NavigationContext = createContext<NavigationContextValue | null>(null);
 export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<ParsedRoute>(() => parseHash(window.location.hash));
   const [searchOpen, setSearchOpen] = useState(false);
+  const [axiomOpen, setAxiomOpen] = useState(false);
+  const [axiomInitialPrompt, setAxiomInitialPrompt] = useState('');
 
   useEffect(() => {
-    const onHash = () => {
-      setRoute(parseHash(window.location.hash));
-    };
+    const onHash = () => setRoute(parseHash(window.location.hash));
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -45,8 +51,12 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        setAxiomOpen((prev) => !prev);
       } else if (e.key === 'Escape') {
         setSearchOpen(false);
+        setAxiomOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -63,10 +73,39 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   }, []);
 
   const toggleSearch = useCallback(() => setSearchOpen((prev) => !prev), []);
+  const toggleAxiom = useCallback(() => setAxiomOpen((prev) => !prev), []);
+  const openAxiom = useCallback((initialPrompt = '') => {
+    if (initialPrompt) setAxiomInitialPrompt(initialPrompt);
+    setSearchOpen(false);
+    setAxiomOpen(true);
+  }, []);
+  const clearAxiomPrompt = useCallback(() => setAxiomInitialPrompt(''), []);
 
   const value = useMemo(
-    () => ({ route, navigate, searchOpen, setSearchOpen, toggleSearch }),
-    [route, navigate, searchOpen, toggleSearch]
+    () => ({
+      route,
+      navigate,
+      searchOpen,
+      setSearchOpen,
+      toggleSearch,
+      axiomOpen,
+      setAxiomOpen,
+      toggleAxiom,
+      axiomInitialPrompt,
+      openAxiom,
+      clearAxiomPrompt,
+    }),
+    [
+      route,
+      navigate,
+      searchOpen,
+      toggleSearch,
+      axiomOpen,
+      toggleAxiom,
+      axiomInitialPrompt,
+      openAxiom,
+      clearAxiomPrompt,
+    ]
   );
 
   return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;

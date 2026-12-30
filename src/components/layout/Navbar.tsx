@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { Bot, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { DEPARTMENTS } from '../../data/departments';
 import { SCIENCE_DOMAINS } from '../../data/science';
@@ -30,7 +30,7 @@ export const AetheronMark: React.FC<{ className?: string }> = ({ className = 'w-
 );
 
 export const Navbar: React.FC = () => {
-  const { route, navigate, setSearchOpen } = useNavigation();
+  const { route, navigate, setSearchOpen, openAxiom } = useNavigation();
   const [openMenu, setOpenMenu] = useState<'engineering' | 'science' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -195,6 +195,16 @@ export const Navbar: React.FC = () => {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openAxiom()}
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-[#10251E] hover:bg-[#16C784] border border-[#16C784]/55 rounded-sm text-[#16C784] hover:text-[#080B0C] font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors"
+            aria-label="Open AXIOM AI Assistant"
+          >
+            <Bot className="w-3.5 h-3.5" />
+            <span>AXIOM</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

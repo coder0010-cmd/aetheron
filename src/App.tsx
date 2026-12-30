@@ -4,6 +4,7 @@ import { NavigationProvider, useNavigation } from './context/NavigationContext';
 import { Navbar } from './components/layout/Navbar';
 import { SearchModal } from './components/layout/SearchModal';
 import { Footer } from './components/layout/Footer';
+import { AxiomConsoleModal } from './components/axiom/AxiomConsoleModal';
 import { HomePage } from './components/home/HomePage';
 import { EngineeringPage } from './components/pages/EngineeringPage';
 import { ProjectsPage } from './components/pages/ProjectsPage';
@@ -42,6 +43,7 @@ const AppRouter: React.FC = () => {
     <div className="min-h-svh flex flex-col bg-[#080B0C] text-[#E8EEEC]">
       <Navbar />
       <SearchModal />
+      <AxiomConsoleModal />
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <motion.div
