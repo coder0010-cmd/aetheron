@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Compass, Layers, Play } from 'lucide-react';
-import { HeroTurbineCanvas } from '../three/HeroTurbineCanvas';
+import { DarkMatterCoreCanvas } from '../three/DarkMatterCoreCanvas';
 import { DEPARTMENTS } from '../../data/departments';
 import { PROJECTS } from '../../data/projects';
 import {
@@ -31,110 +31,135 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-x-clip">
-      {/* 1. CINEMATIC HERO */}
-      <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-24 border-b border-[#B8C2BF]/10 ae-grid-bg overflow-hidden">
-        {/* Subtle atmospheric forest-emerald glow behind 3D subject */}
+      {/* 1. CINEMATIC HERO — THE DARK MATTER CORE */}
+      <section className="relative w-full min-h-[calc(100svh-64px)] mt-16 border-b border-[#B8C2BF]/10 overflow-hidden bg-[#080B0C] flex flex-col justify-between">
+        {/* Full-bleed interactive 3D Dark Matter Core */}
+        <div className="absolute inset-0 z-0">
+          <DarkMatterCoreCanvas />
+        </div>
+
+        {/* Directional obsidian readability scrim (never obscures right-side core) */}
         <div
-          className="pointer-events-none absolute -top-24 right-[-10%] w-[680px] h-[680px] rounded-full"
+          className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              'radial-gradient(circle, rgba(22,199,132,0.14) 0%, rgba(16,37,30,0.28) 38%, rgba(8,11,12,0) 70%)',
+              'linear-gradient(92deg, rgba(8,11,12,0.92) 0%, rgba(8,11,12,0.68) 38%, rgba(8,11,12,0.12) 70%, rgba(8,11,12,0.32) 100%)',
           }}
         />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[calc(100svh-140px)] max-h-[860px]">
-            {/* Left copy column */}
-            <div className="lg:col-span-6 min-w-0 space-y-6 z-10">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#10251E]/85 border border-[#16C784]/40 rounded-sm"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16C784]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8C2BF]">
-                  AETHERON // Created by Abhishek
-                </span>
-              </motion.div>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[1]"
+          style={{
+            background: 'linear-gradient(to top, rgba(8,11,12,0.95) 0%, rgba(8,11,12,0) 100%)',
+          }}
+        />
 
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.06 }}
-                className="font-display font-semibold tracking-[-0.025em] leading-[0.98] text-[clamp(2.3rem,4.3vw,4.35rem)]"
-              >
-                <span className="ae-metal-text block">ENGINEERING</span>
-                <span className="text-[#E8EEEC] block mt-1.5">
-                  THE <span className="text-[#16C784]">IMPOSSIBLE.</span>
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.14 }}
-                className="text-[15px] sm:text-[17px] leading-relaxed text-[#87938E] max-w-lg"
-              >
-                Explore the science, mechanisms, technologies, and innovations shaping the world
-                around us — through cutaway hardware, verified equations, and real-time physical
-                simulations.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.22 }}
-                className="flex flex-wrap items-center gap-3 pt-2"
-              >
-                <button
-                  type="button"
-                  onClick={() => navigate('/projects')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#16C784] hover:bg-[#19d68e] text-[#080B0C] font-semibold text-[13px] tracking-wide rounded-sm transition-colors"
-                >
-                  <span>Explore Systems</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/discover')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#121A17] hover:bg-[#10251E] border border-[#B8C2BF]/22 hover:border-[#16C784]/55 text-[#E8EEEC] font-medium text-[13px] tracking-wide rounded-sm transition-colors"
-                >
-                  <Compass className="w-4 h-4 text-[#16C784]" />
-                  <span>Discover</span>
-                </button>
-              </motion.div>
-
-              {/* Precision stat ledger */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.34 }}
-                className="grid grid-cols-3 gap-4 pt-6 border-t border-[#B8C2BF]/12 max-w-md"
-              >
-                {[
-                  { v: '06', l: 'Departments' },
-                  { v: '10', l: 'Live Simulations' },
-                  { v: '10', l: 'Cutaway Studies' },
-                ].map((stat) => (
-                  <div key={stat.l}>
-                    <div className="font-mono text-2xl font-semibold text-[#E8EEEC]">{stat.v}</div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#87938E] mt-0.5">
-                      {stat.l}
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Right 3D interactive turbine assembly */}
-            <div className="lg:col-span-6 min-w-0 relative">
-              <div className="relative rounded-sm border border-[#B8C2BF]/14 bg-[#0D1211]/55 overflow-hidden">
-                <div className="h-[380px] sm:h-[460px] lg:h-[560px]">
-                  <HeroTurbineCanvas />
-                </div>
-              </div>
-            </div>
+        {/* Subtle top scientific instrumentation bar */}
+        <div className="relative z-10 pointer-events-none max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-5 sm:pt-7 flex flex-wrap items-center justify-between gap-3">
+          <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#87938E] flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16C784]" />
+            <span>DARK MATTER CORE // ACTIVE</span>
           </div>
+          <div className="hidden md:flex items-center gap-6 font-mono text-[10px] tracking-[0.2em] uppercase text-[#87938E]">
+            <span>GRAVITATIONAL FIELD // VISUALIZATION</span>
+            <span className="text-[#42C9E8]/80">COSMIC STRUCTURE // 3D</span>
+          </div>
+        </div>
+
+        {/* Primary hero copy anchored over left cosmic field */}
+        <div className="relative z-10 pointer-events-none max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 my-auto">
+          <div className="max-w-xl space-y-6 pointer-events-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#10251E]/85 border border-[#16C784]/40 rounded-sm"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#16C784]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8C2BF]">
+                AETHERON // Created by Abhishek
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.06 }}
+              className="font-display font-semibold tracking-[-0.028em] leading-[0.95] text-[clamp(2.45rem,5.4vw,4.9rem)]"
+            >
+              <span className="ae-metal-text block">BEYOND THE</span>
+              <span className="text-[#E8EEEC] block mt-1.5">
+                VISIBLE <span className="text-[#16C784]">UNIVERSE.</span>
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.14 }}
+              className="text-[15px] sm:text-[17px] leading-relaxed text-[#B8C2BF]/85 max-w-md"
+            >
+              Exploring the invisible structures, gravitational forces, and scientific mysteries
+              shaping our universe.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22 }}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
+              <button
+                type="button"
+                onClick={() => navigate('/projects')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#16C784] hover:bg-[#19d68e] text-[#080B0C] font-semibold text-[13px] tracking-wide rounded-sm transition-colors"
+              >
+                <span>Explore</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/simulations/orbital')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D1211]/88 hover:bg-[#10251E] border border-[#B8C2BF]/22 hover:border-[#16C784]/55 text-[#E8EEEC] font-medium text-[13px] tracking-wide rounded-sm transition-colors"
+              >
+                <Compass className="w-4 h-4 text-[#16C784]" />
+                <span>Simulation Lab</span>
+              </button>
+            </motion.div>
+
+            {/* Precision stat ledger */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.34 }}
+              className="grid grid-cols-3 gap-4 pt-5 border-t border-[#B8C2BF]/14 max-w-sm"
+            >
+              {[
+                { v: '06', l: 'Departments' },
+                { v: '10', l: 'Live Simulations' },
+                { v: '10', l: 'Cutaway Studies' },
+              ].map((stat) => (
+                <div key={stat.l}>
+                  <div className="font-mono text-2xl font-semibold text-[#E8EEEC]">{stat.v}</div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#87938E] mt-0.5">
+                    {stat.l}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Bottom-left subtle instrumentation & model disclaimer */}
+        <div className="relative z-10 pointer-events-none max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 pb-5 sm:pb-6 flex flex-wrap items-center gap-x-6 gap-y-1.5 pr-48 sm:pr-72">
+          <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#87938E]">
+            PARTICLE DISTRIBUTION // <span className="text-[#16C784]">LIVE</span>
+          </span>
+          <span className="hidden sm:inline font-mono text-[10px] tracking-[0.18em] uppercase text-[#87938E]">
+            SPATIAL MAPPING // <span className="text-[#42C9E8]">ENABLED</span>
+          </span>
+          <span className="hidden lg:inline font-mono text-[9px] tracking-[0.12em] uppercase text-[#87938E]/75">
+            Drag to orbit · Illustrative theoretical halo model
+          </span>
         </div>
       </section>
 
